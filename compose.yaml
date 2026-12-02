@@ -1,0 +1,14 @@
+services:
+  web:
+    image: nginx:stable-alpine
+    container_name: cafeteria-web
+    ports:
+      - "127.0.0.1:8097:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+    networks:
+      - cafeteria-red
+
+networks:
+  cafeteria-red:
+    name: cafeteria-red
